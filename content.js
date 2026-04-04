@@ -164,12 +164,12 @@
   function mountButton() {
     var existing = document.getElementById(BUTTON_ID);
     if (existing) {
-      existing.style.display = isPullRequestPage() ? "inline-flex" : "none";
+      existing.style.display = isPullRequestPage() ? "block" : "none";
       return;
     }
 
     var button = createButton();
-    button.style.display = isPullRequestPage() ? "inline-flex" : "none";
+    button.style.display = isPullRequestPage() ? "block" : "none";
     document.body.appendChild(button);
   }
 
