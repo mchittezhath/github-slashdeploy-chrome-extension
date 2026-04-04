@@ -93,23 +93,61 @@
     return buttons.length > 0 ? buttons[0] : null;
   }
 
+  function getDocumentBottom() {
+    return Math.max(
+      document.documentElement.scrollHeight,
+      document.body ? document.body.scrollHeight : 0
+    );
+  }
+
+  function scrollToBottomThen(callback) {
+    var targetTop = Math.max(0, getDocumentBottom() - window.innerHeight);
+
+    if (window.scrollY >= targetTop - 4) {
+      callback();
+      return;
+    }
+
+    var startedAt = Date.now();
+    var maxWaitMs = 1600;
+
+    window.scrollTo({ top: targetTop, behavior: "smooth" });
+
+    function waitForScrollEnd() {
+      var currentTargetTop = Math.max(0, getDocumentBottom() - window.innerHeight);
+      var isAtBottom = window.scrollY >= currentTargetTop - 4;
+      var timedOut = Date.now() - startedAt > maxWaitMs;
+
+      if (isAtBottom || timedOut) {
+        callback();
+        return;
+      }
+
+      window.requestAnimationFrame(waitForScrollEnd);
+    }
+
+    window.requestAnimationFrame(waitForScrollEnd);
+  }
+
   function postDeployComment() {
-    var context = getCommentForm();
-    if (!context) {
-      showToast("Could not find the PR comment box.", true);
-      return;
-    }
+    scrollToBottomThen(function () {
+      var context = getCommentForm();
+      if (!context) {
+        showToast("Could not find the PR comment box.", true);
+        return;
+      }
 
-    setNativeTextareaValue(context.textarea, "/deploy");
+      setNativeTextareaValue(context.textarea, "/deploy");
 
-    var submit = findCommentButton(context.form);
-    if (!submit) {
-      showToast("Comment button was not found.", true);
-      return;
-    }
+      var submit = findCommentButton(context.form);
+      if (!submit) {
+        showToast("Comment button was not found.", true);
+        return;
+      }
 
-    submit.click();
-    showToast("Posted /deploy.", false);
+      submit.click();
+      showToast("Posted /deploy.", false);
+    });
   }
 
   function createButton() {
