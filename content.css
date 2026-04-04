@@ -1,0 +1,69 @@
+.copilot-deploy-button {
+  position: fixed;
+  right: 24px;
+  bottom: 24px;
+  z-index: 2147483646;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 108px;
+  height: 31px;
+  padding: 5px 16px;
+  border: 0;
+  border-radius: 6px;
+  background: linear-gradient(135deg, #1f883d, #2ea043);
+  color: #ffffff;
+  font: 600 14px/1.2 -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif;
+  box-shadow: 0 10px 26px rgba(31, 136, 61, 0.38);
+  cursor: pointer;
+  transition: transform 130ms ease, box-shadow 130ms ease, filter 130ms ease;
+}
+
+.copilot-deploy-button:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 14px 30px rgba(31, 136, 61, 0.43);
+  filter: brightness(1.04);
+}
+
+.copilot-deploy-button:active {
+  transform: translateY(0);
+}
+
+.copilot-deploy-toast {
+  position: fixed;
+  right: 24px;
+  bottom: 76px;
+  z-index: 2147483647;
+  padding: 10px 12px;
+  border-radius: 10px;
+  background: #1f2328;
+  color: #ffffff;
+  font: 500 13px/1.2 -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif;
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.25);
+  opacity: 0;
+  transform: translateY(8px);
+  pointer-events: none;
+  transition: opacity 160ms ease, transform 160ms ease;
+}
+
+.copilot-deploy-toast.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.copilot-deploy-toast.is-error {
+  background: #b62324;
+}
+
+@media (max-width: 640px) {
+  .copilot-deploy-button {
+    right: 16px;
+    bottom: 16px;
+    min-width: 96px;
+  }
+
+  .copilot-deploy-toast {
+    right: 16px;
+    bottom: 64px;
+  }
+}
