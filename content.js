@@ -41,16 +41,31 @@
   }
 
   function getCommentForm() {
+    var commentBoxes = Array.prototype.slice.call(
+      document.querySelectorAll("tab-container.js-previewable-comment-form.write-selected")
+    );
+
+    for (var i = commentBoxes.length - 1; i >= 0; i -= 1) {
+      var textarea = commentBoxes[i].querySelector(
+        "textarea#new_comment_field, textarea.js-comment-field, textarea[name='comment[body]']"
+      );
+      var commentForm = textarea ? textarea.closest("form") : null;
+
+      if (textarea && commentForm) {
+        return { form: commentForm, textarea: textarea };
+      }
+    }
+
     var forms = Array.prototype.slice.call(document.querySelectorAll("form"));
 
-    for (var i = 0; i < forms.length; i += 1) {
+    for (var i = forms.length - 1; i >= 0; i -= 1) {
       var form = forms[i];
-      var textarea = form.querySelector(
+      var fallbackTextarea = form.querySelector(
         "textarea#new_comment_field, textarea.js-comment-field, textarea[name='comment[body]']"
       );
 
-      if (textarea) {
-        return { form: form, textarea: textarea };
+      if (fallbackTextarea) {
+        return { form: form, textarea: fallbackTextarea };
       }
     }
 
