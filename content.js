@@ -6,7 +6,7 @@
   var lastPathname = window.location.pathname;
 
   function isPullRequestPage() {
-    return /^\/tyro-private\/[^/]+\/pull\/\d+\/?$/.test(window.location.pathname);
+    return /^\/tyro-new\/[^/]+\/pull\/\d+\/?$/.test(window.location.pathname);
   }
 
   function showToast(message, isError) {
