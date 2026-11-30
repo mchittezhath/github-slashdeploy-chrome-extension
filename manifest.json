@@ -1,7 +1,7 @@
 {
   "manifest_version": 3,
   "name": "GitHub Deploy Comment Button",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "description": "Adds a floating button on GitHub pull requests to post /deploy in the comment box.",
   "content_scripts": [
     {
