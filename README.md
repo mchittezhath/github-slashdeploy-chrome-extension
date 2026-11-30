@@ -18,5 +18,6 @@ When clicked, it fills the PR comment box with `/deploy` and submits it.
 
 ## Notes
 
-- The button is only shown on GitHub PR pages.
-- If GitHub changes its comment form markup in the future, selectors in `content.js` may need a small update.
+- Works with GitHub's new (React) pull request page and the classic one.
+- The button is only shown on the Conversation tab of `tyro-private` PRs.
+- If GitHub changes its comment form markup in the future, update the selectors at the top of `content.js`.
